@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cwvmnqa83lb8b"]
+
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://82qsnmu5jrbp" path="res://archery_target.glb" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://d3qqldlhinkdo" path="res://fantasyassets_-_vol3_trees_and_bushes.glb" id="5_7mycd"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7mycd"]
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_272bh"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5vw27"]
+
+[sub_resource type="Sky" id="Sky_kek77"]
+sky_material = SubResource("ProceduralSkyMaterial_5vw27")
+
+[sub_resource type="Environment" id="Environment_4c57u"]
+background_mode = 2
+sky = SubResource("Sky_kek77")
+
+[node name="Main" type="Node3D" unique_id=1181734442]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1804127608]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1291342813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1445636796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, 0)
+tracker = &"left_hand"
+pose = &"aim"
+
+[node name="LeftHand" parent="XROrigin3D/LeftController" unique_id=1407840093 instance=ExtResource("1_h2yge")]
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=253851233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+tracker = &"right_hand"
+pose = &"aim"
+
+[node name="RightHand" parent="XROrigin3D/RightController" unique_id=740699059 instance=ExtResource("2_1bvp3")]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=2106405877]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=418873266]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = SubResource("PlaneMesh_7mycd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/MeshInstance3D" unique_id=2118959389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49159336, 0)
+shape = SubResource("BoxShape3D_272bh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=413840756]
+transform = Transform3D(1, 0, 0, 0, 0.022931572, 0.9997371, 0, -0.9997371, 0.022931572, 0, 3.3464127, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1260092159]
+environment = SubResource("Environment_4c57u")
+
+[node name="StartXR" parent="." unique_id=113481594 instance=ExtResource("3_lquwl")]
+
+[node name="Sketchfab_Scene" parent="." unique_id=20660477 instance=ExtResource("4_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96958065, 0, -3.3628175)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=1811273299 instance=ExtResource("5_7mycd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.5068159, 0, -6.549718)
